@@ -1,3 +1,10 @@
+> [!WARNING]  
+> Questo progetto è ancora in fase molto iniziale di sviluppo e lo sviluppo futuro sarà lento poiché si avvicina la sessione di esami invernale.  
+> Questa app e il progetto nel suo complesso sono nati da una necessità personale, quindi qualsiasi evoluzione o modifica sarà determinata dalle mie esigenze personali e dalla disponibilità di tempo.  
+> Nonostante ciò, voglio trasformare questo progetto in un'applicazione FOSS capace e utile, quindi cercherò di mantenerla aggiornata e di aggiungere funzionalità il più possibile.  
+> Dopo aver iniziato il progetto, ho scoperto un'app già esistente ([MyFitnessPal](https://www.myfitnesspal.com/)) che ha funzionalità molto simili a quelle che avevo immaginato per Garum.  
+> Vista la similitudine delle funzionalità, ho deciso che cercherò di rendere Garum una  alternativa FOSS a MyFitnessPal aggiungendo alcune funzionalità e rimuovendone altre. 
+
 > [!IMPORTANT]  
 > Garum non fornisce consigli medici nè ne ha l'intenzione.  
 > L' unico scopo di Garum è quello di tracciare dati e calcolare tendenze relative alla nutrizione.  
@@ -18,7 +25,7 @@ Garum
 
 ## Scopo
 
-Da studente universitario che bilancia lezioni, attività extracurriculari, compiti e progetti personale, ho trovato sempre più difficile tenere traccia della mia nutrizione e delle spese alimentari.  
+Da studente universitario che bilancia lezioni, attività extracurriculari, compiti e progetti personali, ho trovato sempre più difficile tenere traccia della mia nutrizione e delle spese alimentari.  
 Una buona nutrizione aiuta immensamente a sostenere uno stile di vita così attivo, ma tracciarla mentalmente o su carta diventava rapidamente impreciso e tedioso.  
 Garum è stato costruito per risolvere questo problema.
 
