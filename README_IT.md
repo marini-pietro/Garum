@@ -1,5 +1,5 @@
 > [!WARNING]  
-> Questo progetto è ancora in fase molto iniziale di sviluppo e lo sviluppo futuro sarà lento poiché si avvicina la sessione di esami invernale.  
+> Questo progetto è ancora in fase iniziale di sviluppo e lo sviluppo futuro sarà lento poiché si avvicina la sessione di esami invernale.  
 > Questa app e il progetto nel suo complesso sono nati da una necessità personale, quindi qualsiasi evoluzione o modifica sarà determinata dalle mie esigenze personali e dalla disponibilità di tempo.  
 > Nonostante ciò, voglio trasformare questo progetto in un'applicazione FOSS capace e utile, quindi cercherò di mantenerla aggiornata e di aggiungere funzionalità il più possibile.  
 > Dopo aver iniziato il progetto, ho scoperto un'app già esistente ([MyFitnessPal](https://www.myfitnesspal.com/)) che ha funzionalità molto simili a quelle che avevo immaginato per Garum.  
