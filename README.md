@@ -2,6 +2,13 @@
 🇮🇹 <a href="README_IT.md">In italiano</a>
 </p>
 
+> [!WARNING]  
+> This project is still in very early development and further development will be slow as my winter exam session is approaching.  
+> This app and project as a whole sprang up from a personal necessity so any evolution or change will be dictated by my personal needs and time availability.  
+> Regardless, I want to make this project into a capable and useful FOSS application, so I will try to keep it updated and add features as much as possible.  
+> After starting the project, I discovered an already existing app ([MyFitnessPal](https://www.myfitnesspal.com/)) that has very similar features to what I envisioned for Garum.  
+> I wasn't aware of MyFitnessPal when I started this project but because of the significant overleap in features, I will try to make Garum into a FOSS alternative to MyFitnessPal while adding some features and removing others.
+
 > [!IMPORTANT]  
 > Garum does not provide medical advice and is not intended to do so.  
 > The sole purpose of Garum is to track data and compute trends related to nutrition.   
