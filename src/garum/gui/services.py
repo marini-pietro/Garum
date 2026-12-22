@@ -9,7 +9,7 @@ from garum.handlers.storage_handler import StorageHandler
 
 
 # Data class to hold the shared services for the GUI pages
-# The @dataclass decorator automatically generates special methods like __init__() and __repr__() for the class, 
+# The @dataclass decorator automatically generates special methods like __init__() and __repr__() for the class,
 # frozen=True makes the instances of this class immutable, meaning that once an instance is created, its attributes cannot be modified.
 @dataclass(frozen=True)
 class GuiServices:

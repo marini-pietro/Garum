@@ -26,14 +26,15 @@ from garum.handlers.models import (
 
 # Define limits for the number of records to load from the storage handler to
 # prevent excessive memory usage and ensure responsive UI performance.
+# Almost surely this limits won't be hit in practice, but it's a safeguard against runaway queries or unexpected data growth.
 FOOD_LIMIT = 1000
 CATEGORY_LIMIT = 1000
-FOOD_CATEGORY_LIMIT = 5000
+FOOD_CATEGORY_LIMIT = 1000
 UNIT_LIMIT = 1000
-INVENTORY_LIMIT = 5000
+INVENTORY_LIMIT = 1000
 NUTRIENT_LIMIT = 1000
 FOOD_BASE_LIMIT = 1000
-FOOD_NUTRIENT_LIMIT = 5000
+FOOD_NUTRIENT_LIMIT = 1000
 
 
 @dataclass(frozen=True)
@@ -226,7 +227,7 @@ def _build_catalogue_table(
         bgcolor=palette.surface,
         border=ft.Border.all(1, palette.border),
         border_radius=12,
-        vertical_lines=ft.BorderSide(color=palette.border, width=1.5),
+        vertical_lines=ft.BorderSide(color=palette.border, width=1),
         horizontal_lines=ft.BorderSide(color=palette.border, width=1),
         divider_thickness=1,
         heading_text_style=ft.TextStyle(
@@ -246,6 +247,10 @@ def _build_search_bar(
 
     return ft.SearchBar(
         bar_leading=ft.Icon(ft.Icons.SEARCH),
+        bar_hint_text="Search...",
+        bar_hint_text_style=ft.TextStyle(
+            color=ft.Colors.with_opacity(0.5, palette.on_surface)
+        ),
         bar_text_style=ft.TextStyle(
             color=ft.Colors.with_opacity(0.75, palette.on_surface)
         ),
@@ -289,17 +294,17 @@ def build_catalogue_page(
         query = (search_bar.value or "").strip().casefold()
         foods = _sort_foods(data.foods, data, query, sort_key)
         table_container.content = ft.ListView(
-            expand=True,
+            expand=True,  # Allow the ListView to expand and fill the available space
             spacing=0,
             controls=[
                 _build_catalogue_table(
-                    _build_catalogue_rows(
+                    rows=_build_catalogue_rows(
                         foods,
                         data,
                         palette,
                         on_food_selected,
                     ),
-                    palette,
+                    palette=palette,
                 )
             ],
         )
@@ -309,7 +314,7 @@ def build_catalogue_page(
     def search_changed(event: ft.ControlEvent) -> None:
         """Refresh the table when the search query changes."""
 
-        search_bar.value = event.control.value
+        search_bar.value = str(event.control.value or "")
         refresh_table(event)
 
     def select_sort(event: ft.ControlEvent) -> None:
@@ -323,7 +328,6 @@ def build_catalogue_page(
     sort_menu = ft.PopupMenuButton(
         icon=ft.Icons.SORT,
         icon_color=palette.on_surface,
-        tooltip="Sort catalogue",
         items=[
             ft.PopupMenuItem(content="Name", data="name", on_click=select_sort),
             ft.PopupMenuItem(
@@ -360,16 +364,13 @@ def build_catalogue_page(
                     table_container,
                 ],
             ),
-            ft.Container(
-                content=ft.FloatingActionButton(
-                    icon=ft.Icons.ADD,
-                    bgcolor=palette.primary,
-                    foreground_color=palette.on_surface,
-                    tooltip="Add food",
-                    on_click=lambda _: on_add_food() if on_add_food else None,
-                ),
-                alignment=ft.Alignment.BOTTOM_RIGHT,
-                padding=ft.Padding.only(right=24, bottom=24),
+            ft.FloatingActionButton(
+                icon=ft.Icons.ADD,
+                bgcolor=palette.primary,
+                foreground_color=palette.on_surface,
+                right=24,
+                bottom=24,
+                on_click=lambda _: on_add_food() if on_add_food else None,
             ),
         ],
     )

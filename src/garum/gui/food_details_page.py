@@ -2,6 +2,25 @@
 Page showing a food's nutritional information.
 """
 
+# Standard library imports
+from collections.abc import Callable
+
+# Third-party imports
+import flet as ft
+from flet_datatable2 import DataColumn2, DataRow2, DataTable2
+
+# Local imports
+from garum.gui.theme import ThemePalette
+from garum.handlers.models import Food
+from garum.handlers.storage_handler import StorageHandler
+
+CATEGORY_LIMIT = 1000
+FOOD_CATEGORY_LIMIT = 1000
+NUTRIENT_LIMIT = 1000
+UNIT_LIMIT = 1000
+FOOD_BASE_LIMIT = 1000
+FOOD_NUTRIENT_LIMIT = 1000
+
 
 def _load_food_detail_data(
     storage: StorageHandler,

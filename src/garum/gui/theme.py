@@ -8,6 +8,7 @@ from dataclasses import dataclass
 # Third-party imports
 import flet as ft
 
+
 # dataclass decorator is used to automatically generate
 # special methods for the class, such as __init__, __repr__, and __eq__.
 # frozen=True makes the class immutable, meaning that its attributes cannot be modified after creation.
@@ -104,7 +105,7 @@ def build_theme(palette: ThemePalette) -> ft.Theme:
         error=palette.error,
         on_error="#FFFFFF",
     )
-    
+
     return ft.Theme(
         color_scheme=colors,
         use_material3=True,

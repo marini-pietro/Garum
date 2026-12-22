@@ -42,6 +42,7 @@ def _record(instance: Any) -> dict[str, object]:
             values[key] = value.isoformat()
     return values
 
+
 # -------------------------------------------------------------------------------------------------------------------------------------------------
 #     dataclass definitions for various database row models follow, each with methods to convert from a database row and to a record dictionary.
 #     frozen=True makes the instances immutable, and slots=True optimizes memory usage by preventing the creation of a __dict__ for each instance.

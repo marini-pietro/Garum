@@ -8,10 +8,6 @@ from collections.abc import Callable
 
 # Local imports
 from garum.gui.analytics_page import build_analytics_page
-from garum.gui.catalogue_page import (
-    add_food,
-    build_catalogue_page,
-)
 from garum.gui.food_details_page import build_food_detail_page
 from garum.gui.today_page import build_today_page
 from garum.gui.settings_page import build_settings_page
@@ -22,6 +18,10 @@ from garum.gui.theme import (
     LIGHT_PALETTE,
     build_theme,
     set_active_palette,
+)
+from garum.gui.catalogue_page import (
+    add_food,
+    build_catalogue_page,
 )
 from garum.handlers.analytics_handler import AnalyticsHandler
 from garum.handlers.models import Food
@@ -130,8 +130,11 @@ def create_landing_page(services: GuiServices) -> Callable[[ft.Page], None]:
             ),
             build_analytics_page(palette),
         ]
-        content.content = destinations[0]
+        content.content = destinations[
+            0
+        ]  # Set the initial content to the first page (today page)
 
+        # Create the bottom navigation bar with three destinations (today, catalogue, analytics)
         navigation_bar = ft.NavigationBar(
             selected_index=0,
             on_change=select_page,
